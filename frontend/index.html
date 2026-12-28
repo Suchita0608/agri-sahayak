@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#065f46">
+    <title>Agri Sahayak – Sakhi</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <span class="leaf" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path d="M24 42c0-14 8-24 20-28-2 16-10 26-20 28z"></path>
+            <path d="M24 42C24 28 16 18 4 14c2 16 10 26 20 28z"></path>
+            <path d="M24 42V18" fill="none" stroke="currentColor" stroke-width="2"></path>
+          </svg>
+        </span>
+        <div>
+          <h1>Agri Sahayak</h1>
+          <p class="assistant">Sakhi</p>
+          <p class="tagline">Ask about your crop, a pest, or the market.</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <form id="ask-form" novalidate>
+        <fieldset>
+          <legend>Language</legend>
+          <div class="languages">
+            <label class="chip">
+              <input type="radio" name="language" value="English" checked>
+              <span lang="en">English</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="language" value="Hindi">
+              <span lang="hi">हिन्दी</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="language" value="Marathi">
+              <span lang="mr">मराठी</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="language" value="Gujarati">
+              <span lang="gu">ગુજરાતી</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="modes">
+            <label class="mode">
+              <input type="radio" name="mode" value="Crop Help">
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <path d="M16 28V14" fill="none" stroke="currentColor" stroke-width="2"></path>
+                  <path d="M16 18c-6-1-9-6-9-12 6 0 9 5 9 12z"></path>
+                  <path d="M16 16c6-1 9-6 9-12-6 0-9 5-9 12z"></path>
+                </svg>
+              </span>
+              <span class="mode-copy">
+                <span class="mode-title">Crop Help</span>
+                <span class="mode-hint">Soil, sowing, and water</span>
+              </span>
+            </label>
+            <label class="mode">
+              <input type="radio" name="mode" value="Pest Help">
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <circle cx="16" cy="17" r="5"></circle>
+                  <path d="M16 12V7M11 14 7 10M21 14l4-4M11 20l-4 4M21 20l4 4" fill="none" stroke="currentColor" stroke-width="2"></path>
+                </svg>
+              </span>
+              <span class="mode-copy">
+                <span class="mode-title">Pest Help</span>
+                <span class="mode-hint">Insects and leaf spots</span>
+              </span>
+            </label>
+            <label class="mode">
+              <input type="radio" name="mode" value="Market Help">
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <path d="M6 14h20l-2 12H8L6 14z"></path>
+                  <path d="M10 14c0-4 2.5-7 6-7s6 3 6 7" fill="none" stroke="currentColor" stroke-width="2"></path>
+                </svg>
+              </span>
+              <span class="mode-copy">
+                <span class="mode-title">Market Help</span>
+                <span class="mode-hint">When and how to sell</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="ask">
+          <label for="question">Your question</label>
+          <textarea
+            id="question"
+            name="message"
+            rows="4"
+            maxlength="4000"
+            placeholder="Example: Yellow spots on my cotton leaves"
+            autocomplete="off"
+          ></textarea>
+          <button type="submit" id="send">Send</button>
+        </div>
+      </form>
+
+      <p class="note">Sakhi does not give live market prices or pesticide doses.</p>
+
+      <section id="result" class="result" aria-live="polite" hidden>
+        <h2 id="result-title"></h2>
+        <p id="result-text"></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
